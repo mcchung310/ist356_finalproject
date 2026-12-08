@@ -79,3 +79,12 @@ print(df[att_cols + cf_cols + ["generation"]].isna().sum().loc[lambda s: s > 0])
 
 print(df.groupby("generation")[["skep_score", "comfort_score"]].mean().round(2))
 print(df["generation"].value_counts())
+
+# 6. DROP PRIVATE COLUMNS AND SAVE THE CLEAN FILE
+drop_cols = ["timestamp",
+             "I am 18 or older, have read the information above, and agree to participate.",
+             "What’s one experience, or something you’ve seen or heard, that has shaped how you feel about AI?",
+             "How, if at all, do you think your age or generation shapes how you view AI?"]
+df = df.drop(columns=drop_cols)
+df.to_csv("data/clean/survey_clean.csv", index=False)
+print("Saved", df.shape)
